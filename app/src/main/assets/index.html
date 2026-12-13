@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UA Social Life</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10121c;color:#f4f5ff;font-family:Arial}
+header{padding:22px;background:linear-gradient(120deg,#33205d,#12516b);text-align:center}
+main{max-width:720px;margin:auto;padding:16px}
+button{background:#26324c;color:white;border:1px solid #526487;border-radius:12px;padding:12px;margin:4px}
+button:active{background:#526487}
+.card{background:#1b2030;border:1px solid #343d58;border-radius:15px;padding:16px;margin:12px 0}
+input{width:100%;padding:12px;border-radius:9px;background:#10121c;color:white;border:1px solid #526487}
+small{color:#aeb8d2}
+.accent{color:#80e8ff}
+</style>
+</head>
+<body>
+<header>
+<h1>UA Social Life</h1>
+<p>Your life at U.A. High School</p>
+</header>
+<main>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('feed')">Feed</button>
+<button onclick="show('messages')">Messages</button>
+<button onclick="show('profile')">Profile</button>
+</nav>
+
+<section id="home">
+<div class="card">
+<h2>Welcome to U.A.!</h2>
+<p>Your school social life starts here.</p>
+<p class="accent">Energy: Unlimited ∞</p>
+<p>Build friendships, post updates and chat with your classmates!</p>
+</div>
+</section>
+
+<section id="feed" hidden>
+<div class="card">
+<h3>Izuku Midoriya</h3>
+<p>I've been researching everyone's Quirks today! There's so much to learn!</p>
+<button onclick="like(this)">♡ Like</button>
+</div>
+<div class="card">
+<h3>Katsuki Bakugo</h3>
+<p>Stop wasting time. Get stronger!</p>
+<button onclick="like(this)">♡ Like</button>
+</div>
+<div class="card">
+<h3>Tsuyu Asui</h3>
+<p>It's a lovely day to relax with friends, ribbit.</p>
+<button onclick="like(this)">♡ Like</button>
+</div>
+<div class="card">
+<h3>Create a post</h3>
+<input id="post" placeholder="What's happening?">
+<button onclick="postIt()">Post</button>
+<div id="posts"></div>
+</div>
+</section>
+
+<section id="messages" hidden>
+<div class="card">
+<h2>Messages</h2>
+<p>Choose a classmate:</p>
+<button onclick="chat('Tsuyu')">Tsuyu</button>
+<button onclick="chat('Izuku')">Izuku</button>
+<button onclick="chat('Ochaco')">Ochaco</button>
+<button onclick="chat('Shoto')">Shoto</button>
+<button onclick="chat('Kirishima')">Kirishima</button>
+<p id="chatline">Choose someone to chat with!</p>
+<div id="conversation"></div>
+<input id="reply" placeholder="Write a message...">
+<button onclick="send()">Send</button>
+<p class="accent" id="bond">Tsuyu friendship: 0</p>
+</div>
+</section>
+
+<section id="profile" hidden>
+<div class="card">
+<h2>Your Profile</h2>
+<p>U.A. Student</p>
+<p>Followers: <span id="followers">12</span></p>
+<p>Posts: <span id="postcount">0</span></p>
+</div>
+</section>
+
+<div class="card">
+<small>Fan-made, non-commercial project. Not affiliated with the official My Hero Academia creators.</small>
+</div>
+</main>
+
+<script>
+let current='';
+let bond=0;
+let count=0;
+
+function show(id){
+['home','feed','messages','profile'].forEach(x=>{
+document.getElementById(x).hidden=x!==id;
+});
+}
+
+function like(button){
+button.textContent=button.textContent.includes('Liked')?'♡ Like':'♥ Liked';
+}
+
+function postIt(){
+let input=document.getElementById('post');
+let value=input.value.trim();
+if(!value)return;
+let item=document.createElement('p');
+item.textContent='You: '+value;
+document.getElementById('posts').prepend(item);
+input.value='';
+count++;
+document.getElementById('postcount').textContent=count;
+}
+
+function chat(name){
+current=name;
+document.getElementById('chatline').textContent='Chatting with '+name+'.';
+}
+
+function send(){
+let input=document.getElementById('reply');
+let value=input.value.trim();
+if(!value||!current)return;
+
+let conversation=document.getElementById('conversation');
+let message=document.createElement('p');
+message.textContent='You: '+value;
+conversation.appendChild(message);
+
+let answer=document.createElement('p');
+let replies={
+Tsuyu:'That sounds nice, ribbit.',
+Izuku:'Wow! Tell me more!',
+Ochaco:'That sounds awesome!',
+Shoto:'I see. Interesting.',
+Kirishima:'That's so manly!'
+};
+answer.textContent=current+': '+replies[current];
+conversation.appendChild(answer);
+
+if(current==='Tsuyu'){
+bond+=4;
+document.getElementById('bond').textContent='Tsuyu friendship: '+bond;
+}
+input.value='';
+}
+</script>
+</body>
+</html>
