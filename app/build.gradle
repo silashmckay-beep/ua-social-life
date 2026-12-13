@@ -1,0 +1,16 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.uasociallife.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.uasociallife.app'
+        minSdk 28
+        targetSdk 28
+        versionCode 1
+        versionName '1.0'
+    }
+}
